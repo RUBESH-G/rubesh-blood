@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Donation Website</title>
+
+  <style>
+    /* --------- Base Styles --------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background: #f5f6fa;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    :root {
+      --primary: #e63946;
+      --primary-dark: #b21f32;
+      --accent: #ffb703;
+      --bg-light: #ffffff;
+      --text-muted: #555;
+      --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.06);
+      --radius-lg: 18px;
+      --transition: 0.25s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* --------- Layout Helpers --------- */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    /* --------- Header / Nav --------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width var(--transition);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #fff;
+    }
+
+    .btn-outline:hover {
+      background: #ffe5e8;
+    }
+
+    /* --------- Hero --------- */
+    .hero {
+      padding-top: 4rem;
+      padding-bottom: 4.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.8fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.75rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title {
+      font-size: 2.4rem;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-size: 1rem;
+      color: #000;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, #ffe5e8, #ffffff);
+      border-radius: 26px;
+      padding: 1.75rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-stat {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.2rem;
+      font-size: 0.85rem;
+    }
+
+    .hero-drop {
+      position: absolute;
+      right: -30px;
+      top: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 60% 40% 60% 40%;
+      background: rgba(230, 57, 70, 0.12);
+      transform: rotate(-10deg);
+    }
+
+    /* --------- Generic section headings --------- */
+    .section-heading {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-heading h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-heading p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* --------- Benefits --------- */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-light);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.25rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.92rem;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .card ul {
+      margin-top: 0.5rem;
+      padding-left: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .card ul li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* --------- How it works --------- */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .step {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* --------- User Roles --------- */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .role-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    /* --------- Features / Requirements --------- */
+    .features-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+
+    .feature-list h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-list ul {
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list ul li {
+      margin-bottom: 0.25rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: #ffe5e8;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .pill-list span {
+      font-size: 0.8rem;
+      background: #fff7e6;
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      border: 1px solid #ffe0a3;
+    }
+
+    /* --------- Contact / Footer --------- */
+    .contact {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      padding: 2rem 1.75rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .contact p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .contact form {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .contact label {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .contact input,
+    .contact textarea,
+    .contact select {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid #d8dde7;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border var(--transition), box-shadow var(--transition);
+      background: #fdfdfd;
+    }
+
+    .contact input:focus,
+    .contact textarea:focus,
+    .contact select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(230, 57, 70, 0.15);
+      background: #ffffff;
+    }
+
+    .contact textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    footer {
+      border-top: 1px solid #e1e4ec;
+      padding: 1.3rem 0 1.6rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    footer .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* --------- Responsive --------- */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .features-layout,
+      .contact {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .roles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      nav ul {
+        display: none; /* simple mobile nav (no JS burger) */
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 3rem 0;
+      }
+
+      .grid-3,
+      .steps,
+      .roles-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-meta {
+        gap: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-icon">BD</div>
+        Blood Donation Web
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#roles">Users</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-outline">Login</a>
+        <a href="#contact" class="btn btn-primary">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">Software Requirements in action</p>
+          <h1 class="hero-title">
+            A smarter way to <span>manage blood donation</span> and save lives.
+          </h1>
+          <p class="hero-subtitle">
+            Our Blood Donation Website connects donors, recipients, and
+            hospitals in one secure platform for registration, blood requests,
+            inventory updates, and real-time notifications.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Register as Donor</a>
+            <a href="#features" class="btn btn-outline">Request Blood</a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <strong>Encrypted &amp; secure</strong>
+              Role-based access and protected health data.
+            </div>
+            <div>
+              <strong>&lt; 3s response time</strong>
+              Optimized performance for urgent requests.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="hero-card">
+            <div class="hero-drop"></div>
+            <div class="hero-pill">
+              ● Live Dashboard &nbsp;|&nbsp; 99% uptime
+            </div>
+            <h3 style="margin-bottom: 0.4rem;">Today’s snapshot</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              The system keeps track of donors, active requests, and hospital
+              inventory in real time.
+            </p>
+
+            <div class="hero-stat">
+              <div>
+                <strong style="font-size: 1.35rem;">152</strong>
+                <span style="display:block; font-size:0.82rem;">Active Donors</span>
+              </div>
+              <div>
+                <strong style="font-size: 1.35rem;">27</strong>
+                <span style="display:block; font-size:0.82rem;">Open Requests</span>
+              </div>
+              <div>
+                <strong style="font-size: 1.35rem;">12</strong>
+                <span style="display:block; font-size:0.82rem;">Hospitals Online</span>
+              </div>
+              <div>
+                <strong style="font-size: 1.35rem;">8</strong>
+                <span style="display:block; font-size:0.82rem;">Blood Groups Tracked</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT / PURPOSE & SCOPE ================= -->
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Purpose &amp; Scope</h2>
+          <p>
+            Designed to support the complete blood donation life-cycle from
+            registration to reporting.
+          </p>
+        </div>
+
+        <div class="features-layout">
+          <div class="card feature-list">
+            <span class="badge">Purpose</span>
+            <h3>Why this website exists</h3>
+            <p style="color: var(--text-muted); margin-bottom: 0.8rem;">
+              The platform defines and satisfies the functional and
+              non-functional requirements for managing blood donation
+              activities, based on the SRS for the Blood Donation Website
+              (BDW).
+            </p>
+            <ul>
+              <li>Register donors and track donation history.</li>
+              <li>Allow recipients/patients to request specific blood groups.</li>
+              <li>Enable hospitals and blood banks to manage inventory.</li>
+              <li>Provide an admin portal for monitoring and reports.</li>
+            </ul>
+          </div>
+
+          <div class="card feature-list">
+            <span class="badge">Scope</span>
+            <h3>Who can use the system</h3>
+            <ul>
+              <li>Donors – register, update profile, view donation history.</li>
+              <li>Recipients – search for and request matching donors.</li>
+              <li>Hospitals/Blood Banks – manage stock and verify requests.</li>
+              <li>Admins – oversee users, approvals, and analytics.</li>
+            </ul>
+            <div class="pill-list">
+              <span>Donor registration</span>
+              <span>Eligibility verification</span>
+              <span>Blood request &amp; approval</span>
+              <span>Inventory tracking</span>
+              <span>Notifications</span>
+              <span>Reporting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BENEFITS ================= -->
+    <section id="benefits">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Key Benefits</h2>
+          <p>Built from the SRS to improve safety, speed, and reliability.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Faster Matches</h3>
+            <ul>
+              <li>Simplifies donor–recipient–hospital communication.</li>
+              <li>Reduces the time to find matching donors.</li>
+              <li>Smart search by blood group &amp; location.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Accurate Tracking</h3>
+            <ul>
+              <li>Real-time blood availability status.</li>
+              <li>Secure and reliable record-keeping.</li>
+              <li>Integrated hospital inventory views.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Social Impact</h3>
+            <ul>
+              <li>Encourages social responsibility and awareness.</li>
+              <li>Supports awareness campaigns and alerts.</li>
+              <li>Helps save lives through better coordination.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section>
+      <div class="container">
+        <div class="section-heading">
+          <h2>How It Works</h2>
+          <p>Four simple steps based on the system use-cases.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3 style="margin-bottom: 0.3rem; font-size: 0.98rem;">Register</h3>
+            <p>
+              Donors, recipients, and hospitals sign up through the secure
+              login &amp; registration module.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3 style="margin-bottom: 0.3rem; font-size: 0.98rem;">Request / Donate</h3>
+            <p>
+              Recipients place blood requests; donors schedule donations based
+              on eligibility.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3 style="margin-bottom: 0.3rem; font-size: 0.98rem;">Match &amp; Verify</h3>
+            <p>
+              Hospitals verify availability, update inventory, and approve or
+              reject requests.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <h3 style="margin-bottom: 0.3rem; font-size: 0.98rem;">Notify &amp; Report</h3>
+            <p>
+              The system sends notifications and generates admin reports on
+              donors, requests, and stock.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= USER ROLES ================= -->
+    <section id="roles">
+      <div class="container">
+        <div class="section-heading">
+          <h2>User Classes &amp; Characteristics</h2>
+          <p>Each user type has a dedicated experience and permissions.</p>
+        </div>
+
+        <div class="roles-grid">
+          <div class="card">
+            <div class="role-tag">Admin</div>
+            <h3>System Administrator</h3>
+            <p>
+              Tech-savvy user who manages overall operations, user
+              verification, reports, and system configuration.
+            </p>
+          </div>
+          <div class="card">
+            <div class="role-tag">Donor</div>
+            <h3>Blood Donor</h3>
+            <p>
+              Basic computer/mobile knowledge; can register, update profile,
+              view donation history, and donate blood.
+            </p>
+          </div>
+          <div class="card">
+            <div class="role-tag">Recipient</div>
+            <h3>Recipient / Patient</h3>
+            <p>
+              Searches for available donors or units, places requests, and
+              receives status updates and notifications.
+            </p>
+          </div>
+          <div class="card">
+            <div class="role-tag">Hospital</div>
+            <h3>Hospital / Blood Bank Staff</h3>
+            <p>
+              Manages inventory, validates donations, updates blood units, and
+              matches requests to available stock.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES / REQUIREMENTS ================= -->
+    <section id="features">
+      <div class="container">
+        <div class="section-heading">
+          <h2>System Features</h2>
+          <p>Core functional and non-functional requirements from the SRS.</p>
+        </div>
+
+        <div class="features-layout">
+          <div class="card feature-list">
+            <span class="badge">Functional</span>
+            <h3>Main Modules</h3>
+            <ul>
+              <li>
+                <strong>Login &amp; Registration</strong> – Secure login for
+                Admin, Donor, Recipient, and Hospital.
+              </li>
+              <li>
+                <strong>Donor Management</strong> – Register donors, update
+                health information, check eligibility.
+              </li>
+              <li>
+                <strong>Recipient Request Management</strong> – Create and
+                track blood requests; hospital validation.
+              </li>
+              <li>
+                <strong>Blood Inventory Management</strong> – Hospitals update
+                blood units; system matches requests.
+              </li>
+              <li>
+                <strong>Search Facility</strong> – Search donors or blood
+                units by blood group and location.
+              </li>
+              <li>
+                <strong>Notifications</strong> – Email/SMS alerts to donors
+                and recipients.
+              </li>
+              <li>
+                <strong>Reports</strong> – Admin reports on registrations,
+                requests, and inventory.
+              </li>
+            </ul>
+          </div>
+
+          <div class="card feature-list">
+            <span class="badge">Non-Functional</span>
+            <h3>Quality Attributes</h3>
+            <ul>
+              <li>Performance: processes typical requests in under 3 seconds.</li>
+              <li>Security: encrypted data storage, role-based authentication.</li>
+              <li>Usability: responsive interface for web and mobile.</li>
+              <li>Reliability: 99% uptime with backup support.</li>
+              <li>
+                Scalability: supports large-scale donor and hospital databases.
+              </li>
+            </ul>
+
+            <h3 style="margin-top: 1rem;">External Interfaces</h3>
+            <ul>
+              <li>User interface optimized for desktop &amp; mobile.</li>
+              <li>
+                Hardware compatibility with hospital inventory systems.
+              </li>
+              <li>Integration with SMS/Email APIs and databases.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT / REGISTER FORM ================= -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Get Started</h2>
+          <p>Register your interest as a donor, recipient, or hospital.</p>
+        </div>
+
+        <div class="contact">
+          <div>
+            <h3 style="margin-bottom: 0.5rem;">Powered by a clear SRS</h3>
+            <p>
+              This prototype interface is designed directly from the
+              <strong>Software Requirements Specification (SRS) for the Blood
+              Donation Website</strong>. You can extend it into a full system
+              by connecting it to a backend, database, and SMS/Email APIs.
+            </p>
+            <p style="margin-top: 0.8rem;">
+              Use this section in your project demo to explain how functional
+              and non-functional requirements are mapped to real UI
+              components.
+            </p>
+          </div>
+
+          <form>
+            <div>
+              <label for="role">I am a</label>
+              <select id="role" name="role">
+                <option>Choose role</option>
+                <option>Donor</option>
+                <option>Recipient / Patient</option>
+                <option>Hospital / Blood Bank Staff</option>
+                <option>Admin (Demo)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="name">Full Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+              />
+            </div>
+
+            <div>
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+              />
+            </div>
+
+            <div>
+              <label for="group">Blood Group (optional)</label>
+              <input
+                type="text"
+                id="group"
+                name="group"
+                placeholder="e.g., O+"
+              />
+            </div>
+
+            <div>
+              <label for="message">Message / Request</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Describe how you want to use the system..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              Submit (UI Demo Only)
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2025 Blood Donation Website </p>
+      <p>Use Case Diagram · DFD · ER Diagram – can be added as separate pages.</p>
+    </div>
+  </footer>
+</body>
+</html>
